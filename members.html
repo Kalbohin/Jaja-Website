@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | North America E-Museum</title>
+    <meta name="description" content="Meet the dedicated team behind the North America E-Museum, working to preserve and share the continent's rich cultural heritage.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/gallery.css" />
+    
+    <style>
+        .team-section,
+        .research-section,
+        .technical-section {
+            padding: 80px 0;
+        }
+        
+        .research-section,
+        .advisory-section {
+            background-color: var(--background-light);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--accent-color);
+        }
+        
+        .member-name {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .member-title {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .member-bio {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .member-expertise {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .expertise-tag {
+            background-color: var(--background-light);
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .advisory-section {
+            padding: 80px 0;
+        }
+        
+        .section-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .advisory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .advisory-member {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            text-align: center;
+        }
+        
+        .advisory-name {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .advisory-title {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .advisory-role {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .join-section {
+            padding: 80px 0;
+            background-color: var(--background-light);
+        }
+        
+        .join-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .join-opportunities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .opportunity-item {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            text-align: center;
+        }
+        
+        .opportunity-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .opportunity-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .join-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .cta-text {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .member-photo {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .advisory-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .join-opportunities {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html">
+                    <h3 class = "nav-name">Hermana Museo</h3>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="culture.html" class="nav-link">Culture Gallery</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="culture.html#indigenous">Indigenous Cultures</a></li>
+                            <li><a href="culture.html#colonial">Colonial Heritage</a></li>
+                            <li><a href="culture.html#modern">Modern Traditions</a></li>
+                            <li><a href="culture.html#arts">Art & Crafts</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="about.html" class="nav-link active">About</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="members.html">Members</a></li>
+                            <li><a href="disclaimer.html">Disclaimer</a></li>
+                            <li><a href="references.html">References</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="landscape.html" class="nav-link">Landscape</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="resources.html" class="nav-link">Natural Resources</a>
+                    </li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Our Team</h1>
+            <p class="page-subtitle">Meet the passionate individuals dedicated to preserving North American heritage</p>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title text-center">Leadership Team</h2>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://placehold.co/300x300?text=Dr.+Sarah+Mitchell+Director" alt="Dr. Sarah Mitchell, Museum Director" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">Dr. Sarah Mitchell</h3>
+                        <p class="member-title">Museum Director</p>
+                        <p class="member-bio">Dr. Mitchell brings over 20 years of experience in museum curation and digital heritage preservation. She holds a Ph.D. in American History from Harvard University and has authored numerous publications on Indigenous North American cultures.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Museum Management</span>
+                            <span class="expertise-tag">Indigenous Studies</span>
+                            <span class="expertise-tag">Digital Curation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://placehold.co/300x300?text=James+Thompson+Curator" alt="James Thompson, Chief Curator" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">James Thompson</h3>
+                        <p class="member-title">Chief Curator</p>
+                        <p class="member-bio">James specializes in colonial and early American artifacts. With a Master's degree in Archaeology from the University of Pennsylvania, he has led numerous excavations and has extensive experience in artifact preservation and interpretation.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Archaeology</span>
+                            <span class="expertise-tag">Colonial History</span>
+                            <span class="expertise-tag">Artifact Preservation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://placehold.co/300x300?text=Maria+Rodriguez+Education" alt="Maria Rodriguez, Education Director" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">Maria Rodriguez</h3>
+                        <p class="member-title">Education Director</p>
+                        <p class="member-bio">Maria develops educational programs and outreach initiatives. She has a background in education and museum studies, with particular expertise in creating engaging learning experiences for diverse audiences.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Educational Programs</span>
+                            <span class="expertise-tag">Community Outreach</span>
+                            <span class="expertise-tag">Curriculum Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Team -->
+    <section class="research-section">
+        <div class="container">
+            <h2 class="section-title text-center">Research Team</h2>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://placehold.co/300x300?text=Dr.+Robert+Eagle+Feather" alt="Dr. Robert Eagle Feather, Indigenous Studies Specialist" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">Dr. Robert Eagle Feather</h3>
+                        <p class="member-title">Indigenous Studies Specialist</p>
+                        <p class="member-bio">A member of the Lakota Nation, Dr. Eagle Feather ensures authentic representation of Indigenous cultures. He works closely with tribal communities to share their stories with respect and accuracy.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Indigenous Cultures</span>
+                            <span class="expertise-tag">Tribal Relations</span>
+                            <span class="expertise-tag">Cultural Authenticity</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://placehold.co/300x300?text=Dr.+Emily+Chen+Digital" alt="Dr. Emily Chen, Digital Archivist" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">Dr. Emily Chen</h3>
+                        <p class="member-title">Digital Archivist</h3>
+                        <p class="member-bio">Dr. Chen leads our digital preservation efforts, utilizing cutting-edge technology to create immersive virtual experiences. She specializes in 3D modeling and virtual reality applications for cultural heritage.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Digital Preservation</span>
+                            <span class="expertise-tag">3D Modeling</span>
+                            <span class="expertise-tag">Virtual Reality</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://placehold.co/300x300?text=Michael+Johnson+Historian" alt="Michael Johnson, Historical Researcher" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">Michael Johnson</h3>
+                        <p class="member-title">Historical Researcher</p>
+                        <p class="member-bio">Michael conducts in-depth research on North American history, focusing on the colonial period and early American settlements. His work ensures the accuracy and depth of our historical narratives.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Historical Research</span>
+                            <span class="expertise-tag">Colonial Period</span>
+                            <span class="expertise-tag">Archival Studies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Team -->
+    <section class="technical-section">
+        <div class="container">
+            <h2 class="section-title text-center">Technical Team</h2>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4df22165-adac-4537-96c7-ccb3c8a701f6.png" alt="Alex Kim, Lead Developer" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">Alex Kim</h3>
+                        <p class="member-title">Lead Developer</p>
+                        <p class="member-bio">Alex oversees the technical development of our digital museum platform. With expertise in web development and user experience design, he ensures our virtual exhibits are both engaging and accessible.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Web Development</span>
+                            <span class="expertise-tag">UX Design</span>
+                            <span class="expertise-tag">Platform Architecture</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4cbdc784-d2f3-4064-b21c-9641866bdf61.png" alt="Lisa Park, Visual Designer" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">Lisa Park</h3>
+                        <p class="member-title">Visual Designer</p>
+                        <p class="member-bio">Lisa creates the visual identity and design elements that bring our exhibits to life. Her background in graphic design and cultural sensitivity ensures our presentations are both beautiful and respectful.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Visual Design</span>
+                            <span class="expertise-tag">Cultural Sensitivity</span>
+                            <span class="expertise-tag">Brand Identity</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://placehold.co/300x300?text=David+Wilson+Systems" alt="David Wilson, Systems Administrator" class="member-photo">
+                    <div class="member-info">
+                        <h3 class="member-name">David Wilson</h3>
+                        <p class="member-title">Systems Administrator</p>
+                        <p class="member-bio">David maintains the technical infrastructure that keeps our digital museum running smoothly. He ensures data security, system reliability, and optimal performance for all our visitors.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">System Administration</span>
+                            <span class="expertise-tag">Data Security</span>
+                            <span class="expertise-tag">Infrastructure Management</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advisory Board -->
+    <section class="advisory-section">
+        <div class="container">
+            <h2 class="section-title text-center">Advisory Board</h2>
+            <p class="section-description">Our advisory board consists of distinguished scholars, community leaders, and cultural experts who guide our mission and ensure the authenticity of our presentations.</p>
+            
+            <div class="advisory-grid">
+                <div class="advisory-member">
+                    <h4 class="advisory-name">Dr. Margaret Whitehorse</h4>
+                    <p class="advisory-title">Elder, Cherokee Nation</p>
+                    <p class="advisory-role">Indigenous Cultural Advisor</p>
+                </div>
+                
+                <div class="advisory-member">
+                    <h4 class="advisory-name">Prof. William Harrison</h4>
+                    <p class="advisory-title">Yale University</p>
+                    <p class="advisory-role">Colonial History Expert</p>
+                </div>
+                
+                <div class="advisory-member">
+                    <h4 class="advisory-name">Dr. Carmen Delgado</h4>
+                    <p class="advisory-title">Smithsonian Institution</p>
+                    <p class="advisory-role">Museum Studies Advisor</p>
+                </div>
+                
+                <div class="advisory-member">
+                    <h4 class="advisory-name">Thomas Bearcloud</h4>
+                    <p class="advisory-title">Ojibwe Cultural Center</p>
+                    <p class="advisory-role">Community Liaison</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Our Team -->
+    <section class="join-section">
+        <div class="container">
+            <div class="join-content">
+                <h2 class="section-title text-center">Join Our Mission</h2>
+                <p class="join-text">We're always looking for passionate individuals who share our commitment to preserving and sharing North American heritage. Whether you're a researcher, educator, technologist, or cultural expert, there may be opportunities to contribute to our important work.</p>
+                
+                <div class="join-opportunities">
+                    <div class="opportunity-item">
+                        <h4 class="opportunity-title">Volunteer Opportunities</h4>
+                        <p class="opportunity-description">Help with research, transcription, and community outreach programs.</p>
+                    </div>
+                    
+                    <div class="opportunity-item">
+                        <h4 class="opportunity-title">Research Collaborations</h4>
+                        <p class="opportunity-description">Partner with us on academic research projects and publications.</p>
+                    </div>
+                    
+                    <div class="opportunity-item">
+                        <h4 class="opportunity-title">Cultural Partnerships</h4>
+                        <p class="opportunity-description">Work with us to ensure authentic representation of your community's heritage.</p>
+                    </div>
+                </div>
+                
+                <div class="join-cta">
+                    <p class="cta-text">Interested in joining our team or collaborating with us?</p>
+                    <a href="mailto:careers@northamericaemuseum.org" class="cta-button">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">North America E-Museum</h3>
+                    <p class="footer-text">Preserving and sharing the rich heritage of North America through digital innovation and educational excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="culture.html">Culture Gallery</a></li>
+                        <li><a href="landscape.html">Landscapes</a></li>
+                        <li><a href="resources.html">Natural Resources</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Information</h4>
+                    <ul class="footer-links">
+                        <li><a href="members.html">Our Team</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="references.html">References</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 North America E-Museum. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    
+</body>
+</html>

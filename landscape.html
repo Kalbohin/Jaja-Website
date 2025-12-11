@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landscapes | North America E-Museum</title>
+    <meta name="description" content="Explore the diverse and breathtaking landscapes of North America, from towering mountains to vast prairies and pristine coastlines.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    
+    <style>
+        .regions-section {
+            padding: 80px 0;
+        }
+        
+        .section-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .region-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .region-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .region-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .region-content {
+            padding: 2rem;
+        }
+        
+        .region-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .region-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .region-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .feature-tag {
+            background-color: var(--background-light);
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .climate-section {
+            background-color: var(--background-light);
+            padding: 80px 0;
+        }
+        
+        .climate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .climate-zone {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            text-align: center;
+        }
+        
+        .climate-icon {
+            margin-bottom: 1.5rem;
+        }
+        
+        .climate-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+        }
+        
+        .climate-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .climate-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .climate-features {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .climate-features li {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        
+        .climate-features li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+        }
+        
+        .landmarks-section {
+            padding: 80px 0;
+        }
+        
+        .landmarks-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .landmark-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .landmark-item:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .landmark-item:nth-child(even) .landmark-content {
+            direction: ltr;
+        }
+        
+        .landmark-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        .landmark-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .landmark-location {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .landmark-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .landmark-stats {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .map-section {
+            background-color: var(--background-light);
+            padding: 80px 0;
+        }
+        
+        .interactive-map {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+        
+        .map-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .map-region {
+            position: absolute;
+            cursor: pointer;
+        }
+        
+        .region-marker {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .region-marker:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .regions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .climate-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .landmark-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .landmark-item:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .landmark-image {
+                height: 250px;
+                order: -1;
+            }
+            
+            .landmark-stats {
+                justify-content: center;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html">
+                    <h3 class = "nav-name">Hermana Museo</h3>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="culture.html" class="nav-link">Culture Gallery</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="culture.html#indigenous">Indigenous Cultures</a></li>
+                            <li><a href="culture.html#colonial">Colonial Heritage</a></li>
+                            <li><a href="culture.html#modern">Modern Traditions</a></li>
+                            <li><a href="culture.html#arts">Art & Crafts</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="about.html" class="nav-link">About</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="members.html">Members</a></li>
+                            <li><a href="disclaimer.html">Disclaimer</a></li>
+                            <li><a href="references.html">References</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="landscape.html" class="nav-link active">Landscape</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="resources.html" class="nav-link">Natural Resources</a>
+                    </li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="images/hero-section.jpg" class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-title">North American Landscapes</p>
+            <p class="hero-subtitle">Discover the breathtaking natural beauty that has shaped cultures and civilizations across the continent</p>
+        </div>
+    </section>
+
+    <!-- Geographic Regions -->
+    <section class="regions-section">
+        <div class="container">
+            <h2 class="section-title text-center">Geographic Regions</h2>
+            <p class="section-description">North America's diverse landscapes tell the story of geological forces, climate patterns, and natural processes that have shaped the continent over millions of years.</p>
+            
+            <div class="regions-grid">
+                <div class="region-card">
+                    <img src="https://placehold.co/400x300?text=Rocky+Mountains+peaks+and+valleys" alt="Rocky Mountains peaks and valleys" class="region-image">
+                    <div class="region-content">
+                        <h3 class="region-title">Rocky Mountains</h3>
+                        <p class="region-description">Stretching from Canada to New Mexico, the Rocky Mountains form the continental divide and showcase some of North America's most dramatic alpine scenery.</p>
+                        <div class="region-features">
+                            <span class="feature-tag">Alpine Lakes</span>
+                            <span class="feature-tag">Glacial Valleys</span>
+                            <span class="feature-tag">High Peaks</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <img src="https://placehold.co/400x300?text=Great+Plains+grasslands+and+prairies" alt="Great Plains grasslands and prairies" class="region-image">
+                    <div class="region-content">
+                        <h3 class="region-title">Great Plains</h3>
+                        <p class="region-description">Vast grasslands that once supported millions of bison and numerous Indigenous communities, now serving as North America's agricultural heartland.</p>
+                        <div class="region-features">
+                            <span class="feature-tag">Prairie Grasslands</span>
+                            <span class="feature-tag">Agricultural Land</span>
+                            <span class="feature-tag">Wide Horizons</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <img src="https://placehold.co/400x300?text=Great+Lakes+freshwater+system" alt="Great Lakes freshwater system" class="region-image">
+                    <div class="region-content">
+                        <h3 class="region-title">Great Lakes</h3>
+                        <p class="region-description">The world's largest group of freshwater lakes, containing 21% of the world's surface fresh water and supporting diverse ecosystems and communities.</p>
+                        <div class="region-features">
+                            <span class="feature-tag">Freshwater Lakes</span>
+                            <span class="feature-tag">Shipping Routes</span>
+                            <span class="feature-tag">Diverse Wildlife</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <img src="https://placehold.co/400x300?text=Appalachian+Mountains+forests" alt="Appalachian Mountains and forests" class="region-image">
+                    <div class="region-content">
+                        <h3 class="region-title">Appalachian Mountains</h3>
+                        <p class="region-description">Ancient mountain range covered in dense forests, home to rich biodiversity and the cultural heritage of mountain communities.</p>
+                        <div class="region-features">
+                            <span class="feature-tag">Deciduous Forests</span>
+                            <span class="feature-tag">Ancient Peaks</span>
+                            <span class="feature-tag">Rich Biodiversity</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <img src="https://placehold.co/400x300?text=Pacific+Coast+cliffs+and+beaches" alt="Pacific Coast cliffs and beaches" class="region-image">
+                    <div class="region-content">
+                        <h3 class="region-title">Pacific Coast</h3>
+                        <p class="region-description">Dramatic coastline featuring rugged cliffs, pristine beaches, and temperate rainforests, shaped by tectonic activity and ocean currents.</p>
+                        <div class="region-features">
+                            <span class="feature-tag">Coastal Cliffs</span>
+                            <span class="feature-tag">Temperate Rainforest</span>
+                            <span class="feature-tag">Marine Ecosystems</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <img src="https://placehold.co/400x300?text=Atlantic+Coast+beaches+and+marshes" alt="Atlantic Coast beaches and marshes" class="region-image">
+                    <div class="region-content">
+                        <h3 class="region-title">Atlantic Coast</h3>
+                        <p class="region-description">Diverse coastal environments from rocky shores in the north to sandy beaches and salt marshes in the south, crucial for migratory species.</p>
+                        <div class="region-features">
+                            <span class="feature-tag">Sandy Beaches</span>
+                            <span class="feature-tag">Salt Marshes</span>
+                            <span class="feature-tag">Barrier Islands</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Climate Zones -->
+    <section class="climate-section">
+        <div class="container">
+            <h2 class="section-title text-center">Climate Zones</h2>
+            
+            <div class="climate-grid">
+                <div class="climate-zone">
+                    <div class="climate-icon">
+                        <img src="https://placehold.co/80x80?text=Arctic+Climate" alt="Arctic Climate" class="climate-img">
+                    </div>
+                    <h3 class="climate-title">Arctic & Subarctic</h3>
+                    <p class="climate-description">Characterized by long, cold winters and short, cool summers. Permafrost and tundra vegetation define these northern regions.</p>
+                    <ul class="climate-features">
+                        <li>Permafrost layers</li>
+                        <li>Tundra vegetation</li>
+                        <li>Extreme seasonal variation</li>
+                        <li>Unique wildlife adaptations</li>
+                    </ul>
+                </div>
+                
+                <div class="climate-zone">
+                    <div class="climate-icon">
+                        <img src="https://placehold.co/80x80?text=Continental+Climate" alt="Continental Climate" class="climate-img">
+                    </div>
+                    <h3 class="climate-title">Continental</h3>
+                    <p class="climate-description">Large temperature variations between seasons, with hot summers and cold winters. Supports diverse forest and grassland ecosystems.</p>
+                    <ul class="climate-features">
+                        <li>Seasonal temperature extremes</li>
+                        <li>Moderate precipitation</li>
+                        <li>Deciduous and coniferous forests</li>
+                        <li>Agricultural suitability</li>
+                    </ul>
+                </div>
+                
+                <div class="climate-zone">
+                    <div class="climate-icon">
+                        <img src="https://placehold.co/80x80?text=Temperate+Climate" alt="Temperate Climate" class="climate-img">
+                    </div>
+                    <h3 class="climate-title">Temperate</h3>
+                    <p class="climate-description">Mild temperatures and moderate rainfall create ideal conditions for diverse plant and animal communities, including temperate rainforests.</p>
+                    <ul class="climate-features">
+                        <li>Mild temperatures year-round</li>
+                        <li>Consistent precipitation</li>
+                        <li>Rich biodiversity</li>
+                        <li>Dense forest coverage</li>
+                    </ul>
+                </div>
+                
+                <div class="climate-zone">
+                    <div class="climate-icon">
+                        <img src="https://placehold.co/80x80?text=Arid+Climate" alt="Arid Climate" class="climate-img">
+                    </div>
+                    <h3 class="climate-title">Arid & Semi-Arid</h3>
+                    <p class="climate-description">Low precipitation and high evaporation rates create desert and semi-desert conditions with specialized plant and animal adaptations.</p>
+                    <ul class="climate-features">
+                        <li>Low annual rainfall</li>
+                        <li>High temperature variation</li>
+                        <li>Drought-resistant vegetation</li>
+                        <li>Specialized wildlife</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Natural Landmarks -->
+    <section class="landmarks-section">
+        <div class="container">
+            <h2 class="section-title text-center">Iconic Natural Landmarks</h2>
+            
+            <div class="landmarks-showcase">
+                <div class="landmark-item">
+                    <img src="https://placehold.co/600x400?text=Grand+Canyon+geological+wonder" alt="Grand Canyon geological wonder" class="landmark-image">
+                    <div class="landmark-content">
+                        <h3 class="landmark-title">Grand Canyon</h3>
+                        <p class="landmark-location">Arizona, USA</p>
+                        <p class="landmark-description">A geological masterpiece carved by the Colorado River over millions of years, revealing nearly two billion years of Earth's geological history in its colorful rock layers.</p>
+                        <div class="landmark-stats">
+                            <div class="stat">
+                                <span class="stat-number">277</span>
+                                <span class="stat-label">Miles Long</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">6,000</span>
+                                <span class="stat-label">Feet Deep</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1.2B</span>
+                                <span class="stat-label">Years of History</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="landmark-item">
+                    <img src="https://placehold.co/600x400?text=Niagara+Falls+waterfall+power" alt="Niagara Falls waterfall power" class="landmark-image">
+                    <div class="landmark-content">
+                        <h3 class="landmark-title">Niagara Falls</h3>
+                        <p class="landmark-location">New York, USA / Ontario, Canada</p>
+                        <p class="landmark-description">One of the world's most famous waterfalls, where the Niagara River plunges over a cliff between Lake Erie and Lake Ontario, creating a spectacular natural display.</p>
+                        <div class="landmark-stats">
+                            <div class="stat">
+                                <span class="stat-number">167</span>
+                                <span class="stat-label">Feet High</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">3,160</span>
+                                <span class="stat-label">Tons per Second</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">12,000</span>
+                                <span class="stat-label">Years Old</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="landmark-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b0f0e9d1-9871-45ad-af52-20095fc3894e.png" alt="Yellowstone geothermal features" class="landmark-image">
+                    <div class="landmark-content">
+                        <h3 class="landmark-title">Yellowstone</h3>
+                        <p class="landmark-location">Wyoming, Montana, Idaho, USA</p>
+                        <p class="landmark-description">The world's first national park, featuring unique geothermal features, diverse wildlife, and pristine wilderness areas that showcase the power of volcanic activity.</p>
+                        <div class="landmark-stats">
+                            <div class="stat">
+                                <span class="stat-number">10,000</span>
+                                <span class="stat-label">Thermal Features</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">300</span>
+                                <span class="stat-label">Geysers</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">2.2M</span>
+                                <span class="stat-label">Acres</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title text-center">Explore North America</h2>
+            <p class="section-description">Click on different regions to learn more about their unique landscapes and geological features.</p>
+            
+            <div class="interactive-map">
+                <img src="https://placehold.co/800x600?text=Interactive+North+America+Map" alt="Interactive map of North America showing different landscape regions" class="map-image">
+                <div class="map-overlay">
+                    <div class="map-region" data-region="arctic" style="top: 10%; left: 40%;">
+                        <div class="region-marker">Arctic</div>
+                    </div>
+                    <div class="map-region" data-region="rockies" style="top: 40%; left: 25%;">
+                        <div class="region-marker">Rockies</div>
+                    </div>
+                    <div class="map-region" data-region="plains" style="top: 50%; left: 45%;">
+                        <div class="region-marker">Plains</div>
+                    </div>
+                    <div class="map-region" data-region="great-lakes" style="top: 35%; left: 65%;">
+                        <div class="region-marker">Great Lakes</div>
+                    </div>
+                    <div class="map-region" data-region="appalachian" style="top: 45%; left: 75%;">
+                        <div class="region-marker">Appalachian</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">North America E-Museum</h3>
+                    <p class="footer-text">Preserving and sharing the rich heritage of North America through digital innovation and educational excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="culture.html">Culture Gallery</a></li>
+                        <li><a href="landscape.html">Landscapes</a></li>
+                        <li><a href="resources.html">Natural Resources</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Information</h4>
+                    <ul class="footer-links">
+                        <li><a href="members.html">Our Team</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="references.html">References</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 North America E-Museum. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+</body>
+</html>

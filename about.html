@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | North America E-Museum</title>
+    <meta name="description" content="Learn about the North America E-Museum's mission to preserve and share the rich cultural heritage of the continent through digital innovation.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/gallery.css" />
+    
+    <style>
+        .mission-section {
+            padding: 80px 0;
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .mission-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .values-title {
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+        }
+        
+        .values-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .values-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .values-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        .history-section {
+            background-color: var(--background-light);
+            padding: 80px 0;
+        }
+        
+        .timeline {
+            max-width: 800px;
+            margin: 3rem auto 0;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 50%;
+            padding-right: 2rem;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 50%;
+            padding-left: 2rem;
+        }
+        
+        .timeline-date {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .timeline-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .impact-section {
+            padding: 80px 0;
+        }
+        
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .impact-item {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+        
+        .impact-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-section {
+            background-color: var(--background-light);
+            padding: 80px 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .contact-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-label {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-value {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .contact-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .mission-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .about-image,
+            .contact-img {
+                height: 250px;
+                order: -1;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 40px;
+                margin-right: 0;
+                padding-left: 1rem;
+                padding-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-date {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+            
+            .impact-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html">
+                    <h3 class = "nav-name">Hermana Museo</h3>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="culture.html" class="nav-link">Culture Gallery</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="culture.html#indigenous">Indigenous Cultures</a></li>
+                            <li><a href="culture.html#colonial">Colonial Heritage</a></li>
+                            <li><a href="culture.html#modern">Modern Traditions</a></li>
+                            <li><a href="culture.html#arts">Art & Crafts</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="about.html" class="nav-link active">About</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="members.html">Members</a></li>
+                            <li><a href="disclaimer.html">Disclaimer</a></li>
+                            <li><a href="references.html">References</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="landscape.html" class="nav-link">Landscape</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="resources.html" class="nav-link">Natural Resources</a>
+                    </li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">About Our Museum</h1>
+            <p class="page-subtitle">Preserving North America's heritage through digital innovation</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-grid">
+                <div class="mission-content">
+                    <h2 class="section-title">Our Mission</h2>
+                    <p class="mission-text">The North America E-Museum is dedicated to preserving, interpreting, and sharing the rich cultural heritage of North America through innovative digital experiences. We believe that understanding our past is essential for building a better future.</p>
+                    
+                    <p class="mission-text">Our virtual museum breaks down geographical barriers, making North American heritage accessible to people around the world. Through carefully curated exhibits, interactive displays, and educational resources, we strive to foster appreciation for the continent's diverse cultures and histories.</p>
+                    
+                    <div class="mission-values">
+                        <h3 class="values-title">Our Core Values</h3>
+                        <ul class="values-list">
+                            <li><strong>Authenticity:</strong> We present accurate, well-researched information about North American cultures and history.</li>
+                            <li><strong>Inclusivity:</strong> We honor all voices and perspectives that have shaped North American heritage.</li>
+                            <li><strong>Education:</strong> We make learning engaging and accessible for visitors of all ages and backgrounds.</li>
+                            <li><strong>Innovation:</strong> We embrace technology to create immersive and interactive experiences.</li>
+                            <li><strong>Respect:</strong> We approach all cultural traditions with dignity and cultural sensitivity.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-image">
+                    <img src="https://placehold.co/600x500?text=Museum+mission+and+vision+illustration" alt="Museum mission and vision illustration" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section">
+        <div class="container">
+            <h2 class="section-title text-center">History</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Before 1942</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" style="margin-right: 50px; text-align: left">Pre-Colonial </h3>
+                        <p class="timeline-text" style="text-align: justify;">Long before Europeans arrived, North America was inhabited by diverse Indigenous peoples. Civilizations such as the Maya, Aztecs, Inuit, and various Native American tribes created complex societies with their own languages, religions, and economic systems. They practiced agriculture, hunting, fishing, and developed trade networks. Many built remarkable structures like pyramids and advanced settlements, showing a highly developed way of life.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">1492–1600s</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" style="margin-right: 50px; text-align: right">Age of Exploration</h3>
+                        <p class="timeline-text" style="text-align: justify;">The arrival of European explorers, beginning with Christopher Columbus in 1492, marked the start of a new era. Spain, France, and England explored the continent in search of resources, trade opportunities, and new lands. This period introduced Christianity, firearms, and new crops, but also spread diseases that greatly reduced Indigenous populations. Early settlements and maps were created during this stage.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">1600s–1700s</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" style="margin-right: 50px; text-align: left ">Colonization and Settlement</h3>
+                        <p class="timeline-text" style="text-align: justify;">European powers established permanent colonies in North America. The British founded Jamestown and the Thirteen Colonies, the French settled in Canada and parts of the U.S., while the Spanish ruled Mexico and the southern regions. Colonization led to cultural blending, but also conflicts over land and resources. The Atlantic slave trade brought millions of Africans to work in plantations, changing the continent's demographics forever.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">1700s–1900s</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" style="margin-right: 50px; text-align: right">Revolution, Independence, and Expansion</h3>
+                        <p class="timeline-text" style="text-align: justify;">As colonies grew, the desire for independence increased. The United States declared independence in 1776, followed by Mexico in 1821, and Canada forming its confederation in 1867. New nations expanded rapidly through industrialization, westward migration, and territorial conflicts. Wars such as the American Revolution, Civil War, and Mexican–American War shaped political boundaries and national identities.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">1900s–Present</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title" style="margin-right: 50px; text-align: left ">Modern North America</h3>
+                        <p class="timeline-text" style="text-align: justify;">By the 20th century, North America emerged as a major global region. The United States became a world power, participating in World Wars and leading technological advances. Canada and Mexico also grew economically and culturally. Today, North America is characterized by cultural diversity, strong international influence, innovation in science and technology, and active participation in global affairs. The continent continues to develop politically, socially, and economically.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2 class="section-title text-center">Our Impact</h2>
+            
+            <div class="impact-stats">
+                <div class="stat-item">
+                    <div class="stat-number">500,000+</div>
+                    <div class="stat-label">Annual Visitors</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Digital Artifacts</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Partner Institutions</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Indigenous Communities</div>
+                </div>
+            </div>
+            
+            <div class="impact-content">
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <h3 class="impact-title">Educational Outreach</h3>
+                        <p class="impact-text">We partner with schools and universities to provide educational resources and virtual field trips, reaching students who might not otherwise have access to cultural heritage experiences.</p>
+                    </div>
+                    
+                    <div class="impact-item">
+                        <h3 class="impact-title">Cultural Preservation</h3>
+                        <p class="impact-text">Our digital preservation efforts help protect fragile artifacts and documents for future generations, while making them accessible for research and education.</p>
+                    </div>
+                    
+                    <div class="impact-item">
+                        <h3 class="impact-title">Community Engagement</h3>
+                        <p class="impact-text">We work closely with Indigenous communities and cultural groups to ensure their stories are told authentically and with respect for their traditions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="contact-text">We welcome questions, suggestions, and opportunities for collaboration. Whether you're an educator, researcher, or simply curious about North American heritage, we'd love to hear from you.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <h4 class="contact-label">General Information</h4>
+                            <p class="contact-value">info@northamericaemuseum.org</p>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <h4 class="contact-label">Educational Programs</h4>
+                            <p class="contact-value">education@northamericaemuseum.org</p>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <h4 class="contact-label">Research Inquiries</h4>
+                            <p class="contact-value">research@northamericaemuseum.org</p>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <h4 class="contact-label">Partnership Opportunities</h4>
+                            <p class="contact-value">partnerships@northamericaemuseum.org</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-image">
+                    <img src="https://placehold.co/500x400?text=Museum+contact+and+collaboration" alt="Museum contact and collaboration illustration" class="contact-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">North America E-Museum</h3>
+                    <p class="footer-text">Preserving and sharing the rich heritage of North America through digital innovation and educational excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="culture.html">Culture Gallery</a></li>
+                        <li><a href="landscape.html">Landscapes</a></li>
+                        <li><a href="resources.html">Natural Resources</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Information</h4>
+                    <ul class="footer-links">
+                        <li><a href="members.html">Our Team</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="references.html">References</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 North America E-Museum. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+</body>
+</html>

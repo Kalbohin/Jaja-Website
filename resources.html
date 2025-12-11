@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Resources | North America E-Museum</title>
+    <meta name="description" content="Discover North America's abundant natural resources, from mineral wealth to diverse ecosystems and wildlife conservation efforts.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    
+    <style>
+        .categories-section {
+            padding: 80px 0;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .category-card {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-icon {
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .category-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-list {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .category-list li {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        
+        .category-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+        }
+        
+        .wildlife-section {
+            background-color: var(--background-light);
+            padding: 80px 0;
+        }
+        
+        .section-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .ecosystem-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .ecosystem-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .ecosystem-item:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .ecosystem-item:nth-child(even) .ecosystem-content {
+            direction: ltr;
+        }
+        
+        .ecosystem-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        .ecosystem-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .ecosystem-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .ecosystem-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .feature-item {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px var(--shadow);
+        }
+        
+        .feature-title {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .conservation-section {
+            padding: 80px 0;
+        }
+        
+        .conservation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .conservation-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .conservation-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .conservation-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .conservation-content {
+            padding: 2rem;
+        }
+        
+        .conservation-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .conservation-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .conservation-stats {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .sustainability-section {
+            background-color: var(--background-light);
+            padding: 80px 0;
+        }
+        
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .sustainability-item {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+        
+        .sustainability-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .sustainability-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sustainability-practices {
+            list-style: none;
+        }
+        
+        .sustainability-practices li {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        
+        .sustainability-practices li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ecosystem-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .ecosystem-item:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .ecosystem-image {
+                height: 250px;
+                order: -1;
+            }
+            
+            .ecosystem-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .conservation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sustainability-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html">
+                    <h3 class = "nav-name">Hermana Museo</h3>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="culture.html" class="nav-link">Culture Gallery</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="culture.html#indigenous">Indigenous Cultures</a></li>
+                            <li><a href="culture.html#colonial">Colonial Heritage</a></li>
+                            <li><a href="culture.html#modern">Modern Traditions</a></li>
+                            <li><a href="culture.html#arts">Art & Crafts</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="about.html" class="nav-link">About</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="members.html">Members</a></li>
+                            <li><a href="disclaimer.html">Disclaimer</a></li>
+                            <li><a href="references.html">References</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="landscape.html" class="nav-link">Landscape</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="resources.html" class="nav-link active">Natural Resources</a>
+                    </li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Natural Resources</h1>
+            <p class="page-subtitle">Exploring North America's abundant natural wealth and conservation efforts</p>
+        </div>
+    </section>
+
+    <!-- Resource Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title text-center">Resource Categories</h2>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2dc3a5f0-1f17-43a7-8dfb-597b53346c8c.png" alt="Mineral Resources" class="category-image">
+                    </div>
+                    <h3 class="category-title">Mineral Resources</h3>
+                    <p class="category-description">North America is rich in mineral deposits including gold, silver, copper, iron ore, and rare earth elements that have shaped economic development.</p>
+                    <ul class="category-list">
+                        <li>Precious metals (Gold, Silver, Platinum)</li>
+                        <li>Base metals (Copper, Lead, Zinc)</li>
+                        <li>Iron ore and steel production</li>
+                        <li>Rare earth elements</li>
+                    </ul>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6639abaf-75cd-4b60-8495-a6111edddb8f.png" alt="Energy Resources" class="category-image">
+                    </div>
+                    <h3 class="category-title">Energy Resources</h3>
+                    <p class="category-description">Diverse energy sources including fossil fuels, hydroelectric power, and renewable energy potential across the continent.</p>
+                    <ul class="category-list">
+                        <li>Oil and natural gas reserves</li>
+                        <li>Coal deposits</li>
+                        <li>Hydroelectric power</li>
+                        <li>Wind and solar potential</li>
+                    </ul>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="https://placehold.co/100x100?text=Forest+Resources" alt="Forest Resources" class="category-image">
+                    </div>
+                    <h3 class="category-title">Forest Resources</h3>
+                    <p class="category-description">Vast forest ecosystems providing timber, paper products, and crucial environmental services including carbon sequestration.</p>
+                    <ul class="category-list">
+                        <li>Softwood and hardwood timber</li>
+                        <li>Paper and pulp production</li>
+                        <li>Non-timber forest products</li>
+                        <li>Carbon storage and climate regulation</li>
+                    </ul>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="https://placehold.co/100x100?text=Water+Resources" alt="Water Resources" class="category-image">
+                    </div>
+                    <h3 class="category-title">Water Resources</h3>
+                    <p class="category-description">Abundant freshwater resources including the Great Lakes, major river systems, and groundwater aquifers.</p>
+                    <ul class="category-list">
+                        <li>Great Lakes system</li>
+                        <li>Major river networks</li>
+                        <li>Groundwater aquifers</li>
+                        <li>Hydroelectric generation</li>
+                    </ul>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f1d786a1-1ba8-4c4d-adbe-9f88caf3a1fa.png" alt="Agricultural Resources" class="category-image">
+                    </div>
+                    <h3 class="category-title">Agricultural Resources</h3>
+                    <p class="category-description">Fertile soils and favorable climates supporting diverse agricultural production from grains to specialty crops.</p>
+                    <ul class="category-list">
+                        <li>Grain production (wheat, corn, soybeans)</li>
+                        <li>Livestock and dairy</li>
+                        <li>Fruit and vegetable crops</li>
+                        <li>Specialty and organic farming</li>
+                    </ul>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4c4f8b0d-baed-4107-a0ae-c637841cd71f.png" alt="Marine Resources" class="category-image">
+                    </div>
+                    <h3 class="category-title">Marine Resources</h3>
+                    <p class="category-description">Coastal and marine ecosystems providing fisheries, aquaculture, and marine biotechnology opportunities.</p>
+                    <ul class="category-list">
+                        <li>Commercial fisheries</li>
+                        <li>Aquaculture operations</li>
+                        <li>Marine biotechnology</li>
+                        <li>Coastal tourism</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wildlife and Ecosystems -->
+    <section class="wildlife-section">
+        <div class="container">
+            <h2 class="section-title text-center">Wildlife and Ecosystems</h2>
+            <p class="section-description">North America hosts incredible biodiversity across diverse ecosystems, from Arctic tundra to tropical wetlands.</p>
+            
+            <div class="ecosystem-showcase">
+                <div class="ecosystem-item">
+                    <img src="https://placehold.co/500x350?text=Boreal+Forest+Wildlife+Ecosystem" alt="Boreal Forest Wildlife and Ecosystem" class="ecosystem-image">
+                    <div class="ecosystem-content">
+                        <h3 class="ecosystem-title">Boreal Forest</h3>
+                        <p class="ecosystem-description">The largest terrestrial biome in North America, home to caribou, moose, wolves, and countless bird species. This ecosystem plays a crucial role in global climate regulation.</p>
+                        <div class="ecosystem-features">
+                            <div class="feature-item">
+                                <h4 class="feature-title">Key Species</h4>
+                                <p class="feature-text">Caribou, Moose, Gray Wolf, Lynx, Black Bear</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4 class="feature-title">Conservation Status</h4>
+                                <p class="feature-text">Generally stable but facing pressure from climate change and development</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ecosystem-item">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/93d4014f-c2ba-485d-b145-cbd183bb714b.png" alt="Prairie Grassland Wildlife and Ecosystem" class="ecosystem-image">
+                    <div class="ecosystem-content">
+                        <h3 class="ecosystem-title">Prairie Grasslands</h3>
+                        <p class="ecosystem-description">Once covering vast areas of central North America, these grasslands supported massive bison herds and diverse prairie species. Today, conservation efforts work to restore these important ecosystems.</p>
+                        <div class="ecosystem-features">
+                            <div class="feature-item">
+                                <h4 class="feature-title">Key Species</h4>
+                                <p class="feature-text">American Bison, Prairie Dog, Greater Prairie-Chicken, Burrowing Owl</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4 class="feature-title">Conservation Status</h4>
+                                <p class="feature-text">Highly fragmented; active restoration and conservation programs underway</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ecosystem-item">
+                    <img src="https://placehold.co/500x350?text=Coastal+Marine+Wildlife+Ecosystem" alt="Coastal Marine Wildlife and Ecosystem" class="ecosystem-image">
+                    <div class="ecosystem-content">
+                        <h3 class="ecosystem-title">Coastal Marine</h3>
+                        <p class="ecosystem-description">Rich marine ecosystems along both Atlantic and Pacific coasts support diverse marine life, from whales and seals to countless fish species and seabirds.</p>
+                        <div class="ecosystem-features">
+                            <div class="feature-item">
+                                <h4 class="feature-title">Key Species</h4>
+                                <p class="feature-text">Humpback Whale, Sea Otter, Salmon, Seabirds, Marine Invertebrates</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4 class="feature-title">Conservation Status</h4>
+                                <p class="feature-text">Mixed; some species recovering, others facing ongoing challenges</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conservation Efforts -->
+    <section class="conservation-section">
+        <div class="container">
+            <h2 class="section-title text-center">Conservation Efforts</h2>
+            
+            <div class="conservation-grid">
+                <div class="conservation-card">
+                    <img src="https://placehold.co/400x250?text=National+Parks+Conservation" alt="National Parks Conservation" class="conservation-image">
+                    <div class="conservation-content">
+                        <h3 class="conservation-title">Protected Areas</h3>
+                        <p class="conservation-description">National parks, wildlife refuges, and protected areas preserve critical habitats and provide opportunities for research and education.</p>
+                        <div class="conservation-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">400+</span>
+                                <span class="stat-label">Protected Areas</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">84M</span>
+                                <span class="stat-label">Acres Protected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conservation-card">
+                    <img src="https://placehold.co/400x250?text=Species+Recovery+Programs" alt="Species Recovery Programs" class="conservation-image">
+                    <div class="conservation-content">
+                        <h3 class="conservation-title">Species Recovery</h3>
+                        <p class="conservation-description">Targeted programs work to recover endangered species through habitat restoration, breeding programs, and protection measures.</p>
+                        <div class="conservation-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">1,600+</span>
+                                <span class="stat-label">Listed Species</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Success Stories</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conservation-card">
+                    <img src="https://placehold.co/400x250?text=Habitat+Restoration+Projects" alt="Habitat Restoration Projects" class="conservation-image">
+                    <div class="conservation-content">
+                        <h3 class="conservation-title">Habitat Restoration</h3>
+                        <p class="conservation-description">Large-scale restoration projects work to rebuild damaged ecosystems and create wildlife corridors for species movement.</p>
+                        <div class="conservation-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">2M+</span>
+                                <span class="stat-label">Acres Restored</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">1,000+</span>
+                                <span class="stat-label">Active Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainable Use -->
+    <section class="sustainability-section">
+        <div class="container">
+            <h2 class="section-title text-center">Sustainable Resource Management</h2>
+            
+            <div class="sustainability-content">
+                <div class="sustainability-grid">
+                    <div class="sustainability-item">
+                        <h3 class="sustainability-title">Sustainable Forestry</h3>
+                        <p class="sustainability-description">Forest management practices that balance economic needs with environmental protection, ensuring forests remain healthy for future generations.</p>
+                        <ul class="sustainability-practices">
+                            <li>Selective harvesting techniques</li>
+                            <li>Reforestation and afforestation</li>
+                            <li>Biodiversity conservation</li>
+                            <li>Carbon sequestration programs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sustainability-item">
+                        <h3 class="sustainability-title">Renewable Energy</h3>
+                        <p class="sustainability-description">Transition to renewable energy sources reduces dependence on fossil fuels while harnessing North America's abundant wind, solar, and hydroelectric potential.</p>
+                        <ul class="sustainability-practices">
+                            <li>Wind farm development</li>
+                            <li>Solar energy expansion</li>
+                            <li>Hydroelectric optimization</li>
+                            <li>Geothermal energy utilization</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sustainability-item">
+                        <h3 class="sustainability-title">Sustainable Agriculture</h3>
+                        <p class="sustainability-description">Agricultural practices that maintain soil health, reduce environmental impact, and ensure long-term food security while supporting rural communities.</p>
+                        <ul class="sustainability-practices">
+                            <li>Organic farming methods</li>
+                            <li>Crop rotation and diversification</li>
+                            <li>Water conservation techniques</li>
+                            <li>Integrated pest management</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sustainability-item">
+                        <h3 class="sustainability-title">Water Conservation</h3>
+                        <p class="sustainability-description">Protecting and managing water resources through conservation measures, pollution prevention, and sustainable use practices.</p>
+                        <ul class="sustainability-practices">
+                            <li>Watershed protection</li>
+                            <li>Water quality monitoring</li>
+                            <li>Efficient irrigation systems</li>
+                            <li>Wetland restoration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">North America E-Museum</h3>
+                    <p class="footer-text">Preserving and sharing the rich heritage of North America through digital innovation and educational excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="culture.html">Culture Gallery</a></li>
+                        <li><a href="landscape.html">Landscapes</a></li>
+                        <li><a href="resources.html">Natural Resources</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Information</h4>
+                    <ul class="footer-links">
+                        <li><a href="members.html">Our Team</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="references.html">References</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 North America E-Museum. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+</body>
+</html>

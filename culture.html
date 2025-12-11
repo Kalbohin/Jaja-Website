@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Culture Gallery | North America E-Museum</title>
+        <meta
+            name="description"
+            content="Explore the rich cultural heritage of North America through our interactive gallery featuring Indigenous cultures, colonial heritage, and modern traditions." />
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+            rel="stylesheet" />
+
+        <!-- CSS Files -->
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/responsive.css" />
+        <link rel="stylesheet" href="css/gallery.css" />
+    </head>
+    <body>
+        <!-- Navigation Header -->
+        <header class="header">
+            <nav class="navbar">
+                <div class="nav-container">
+                    <a href="index.html">
+                        <h3 class="nav-name">Hermana Museo</h3>
+                    </a>
+
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="culture.html" class="nav-link active">Culture Gallery</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#indigenous">Indigenous Cultures</a></li>
+                                <li><a href="#colonial">Colonial Heritage</a></li>
+                                <li><a href="#modern">Modern Traditions</a></li>
+                                <li><a href="#arts">Art & Crafts</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="about.html" class="nav-link">About</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="members.html">Members</a></li>
+                                <li><a href="disclaimer.html">Disclaimer</a></li>
+                                <li><a href="references.html">References</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="landscape.html" class="nav-link">Landscape</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="resources.html" class="nav-link">Natural Resources</a>
+                        </li>
+                    </ul>
+
+                    <div class="hamburger">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Culture Gallery</h1>
+                <p class="page-subtitle">Discover the rich tapestry of North American cultural heritage</p>
+            </div>
+        </section>
+
+        <!-- Gallery Filter -->
+        <section class="gallery-filter">
+            <div class="container">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Cultures</button>
+                    <button class="filter-btn" data-filter="indigenous">Indigenous</button>
+                    <button class="filter-btn" data-filter="colonial">Colonial</button>
+                    <button class="filter-btn" data-filter="modern">Modern</button>
+                    <button class="filter-btn" data-filter="arts">Arts & Crafts</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indigenous Cultures Section -->
+        <section id="indigenous" class="culture-section">
+            <div class="container">
+                <h2 class="section-title">Traditional Clothing</h2>
+                <p class="section-description">
+                    Explore the rich traditions and heritage of North America's first peoples, whose cultures have
+                    thrived for thousands of years.
+                </p>
+
+                <div class="culture-grid">
+                    <div class="culture-item" data-category="indigenous">
+                        <img
+                            src="images/mex.jpg"
+                            alt="Native American traditional pottery and ceramics"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Mexican Clothing</h3>
+                            <p class="culture-description">
+                                Discover the intricate art of Native American pottery, featuring unique designs and
+                                techniques passed down through generations.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('pottery-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="indigenous">
+                        <img src="images/cub.jpg" alt="Indigenous ceremonial masks and regalia" class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Cuban Clothing</h3>
+                            <p class="culture-description">
+                                Sacred masks and ceremonial clothing that play vital roles in spiritual and cultural
+                                ceremonies.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('regalia-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="indigenous">
+                        <img
+                            src="images/can.jpg"
+                            alt="Traditional indigenous tools and weapons"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Canadian Clothing</h3>
+                            <p class="culture-description">
+                                Ingenious tools and weapons crafted from natural materials, showcasing remarkable
+                                craftsmanship and functionality.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('tools-modal')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Colonial Heritage Section -->
+        <section id="colonial" class="culture-section">
+            <div class="container">
+                <h2 class="section-title">Food</h2>
+                <p class="section-description">
+                    Journey through the foods that shaped North American culture and society.
+                </p>
+
+                <div class="culture-grid">
+                    <div class="culture-item" data-category="colonial">
+                        <img
+                            src="images/poti.jpg"
+                            alt="Colonial era furniture and household items"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Classic Poutine</h3>
+                            <p class="culture-description">
+                                Handcrafted furniture and household items that reflect the daily life of colonial
+                                settlers.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('furniture-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="colonial">
+                        <img
+                            src="images/san.jpg"
+                            alt="Historical colonial documents and manuscripts"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Sancocho</h3>
+                            <p class="culture-description">
+                                Original manuscripts and documents that chronicle the colonial experience in North
+                                America.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('documents-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="colonial">
+                        <img
+                            src="images/gal.jpg"
+                            alt="Colonial architecture and building techniques"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Galla pinto</h3>
+                            <p class="culture-description">
+                                Distinctive architectural styles that emerged during the colonial period, blending
+                                European and local influences.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('architecture-modal')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern Traditions Section -->
+        <section id="modern" class="culture-section">
+            <div class="container">
+                <h2 class="section-title">Religions, beliefs, celebration, and Traditions</h2>
+                <p class="section-description">
+                    Contemporary cultural expressions that continue to evolve and shape North American identity.
+                </p>
+
+                <div class="culture-grid">
+                    <div class="culture-item" data-category="modern">
+                        <img
+                            src="images/rel.jpg"
+                            alt="Modern North American festivals and celebrations"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Religions</h3>
+                            <p class="culture-description">
+                                Vibrant festivals that celebrate the diverse cultural heritage of modern North America.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('festivals-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="modern">
+                        <img
+                            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3fea3bb9-a65e-44e9-85ab-1eff4634d109.png"
+                            alt="Contemporary North American music and instruments"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Beliefs</h3>
+                            <p class="culture-description">
+                                The evolution of North American music from folk traditions to contemporary genres.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('music-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="modern">
+                        <img
+                            src="https://placehold.co/400x300?text=Modern+North+American+culinary+traditions"
+                            alt="Modern North American culinary traditions"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Culinary Traditions</h3>
+                            <p class="culture-description">
+                                The rich tapestry of North American cuisine, influenced by diverse cultural traditions.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('culinary-modal')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arts & Crafts Section -->
+        <section id="arts" class="culture-section">
+            <div class="container">
+                <h2 class="section-title">Arts & Crafts</h2>
+                <p class="section-description">
+                    Artistic expressions that showcase the creativity and skill of North American artisans.
+                </p>
+
+                <div class="culture-grid">
+                    <div class="culture-item" data-category="arts">
+                        <img
+                            src="https://placehold.co/400x300?text=Traditional+North+American+textiles+and+weaving"
+                            alt="Traditional North American textiles and weaving"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Textile Arts</h3>
+                            <p class="culture-description">
+                                Beautiful textiles and weaving techniques that represent various cultural traditions.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('textiles-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="arts">
+                        <img
+                            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8d268e0d-5eda-432e-b953-b6eaba643628.png"
+                            alt="North American woodworking and carving crafts"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Woodworking Crafts</h3>
+                            <p class="culture-description">
+                                Masterful woodworking and carving traditions that showcase exceptional craftsmanship.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('woodworking-modal')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="culture-item" data-category="arts">
+                        <img
+                            src="https://placehold.co/400x300?text=Contemporary+North+American+visual+arts"
+                            alt="Contemporary North American visual arts"
+                            class="culture-image" />
+                        <div class="culture-content">
+                            <h3 class="culture-title">Visual Arts</h3>
+                            <p class="culture-description">
+                                Contemporary visual arts that reflect the diverse perspectives of North American
+                                artists.
+                            </p>
+                            <button class="culture-btn" onclick="openModal('visual-arts-modal')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3 class="footer-title">North America E-Museum</h3>
+                        <p class="footer-text">
+                            Preserving and sharing the rich heritage of North America through digital innovation and
+                            educational excellence.
+                        </p>
+                    </div>
+                    <div class="footer-section">
+                        <h4 class="footer-subtitle">Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="culture.html">Culture Gallery</a></li>
+                            <li><a href="landscape.html">Landscapes</a></li>
+                            <li><a href="resources.html">Natural Resources</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 class="footer-subtitle">Information</h4>
+                        <ul class="footer-links">
+                            <li><a href="members.html">Our Team</a></li>
+                            <li><a href="disclaimer.html">Disclaimer</a></li>
+                            <li><a href="references.html">References</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 North America E-Museum. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JavaScript Files -->
+        <script src="js/main.js"></script>
+        <script src="js/gallery.js"></script>
+    </body>
+</html>
